@@ -13,10 +13,8 @@ export function App() {
 
   const imageCrlArrow = useRef(null)
   const imageCrlStop = useRef(null)
-
-  const [speedValue, setSpeed] = useState(0)
   // ipTextAddr - це текст, який вводить користувач (наприклад, "192.168.4.1")
-  const [ipTextAddr, setTextAddr] = useState("")
+  const [ipTextAddr, setTextAddr] = useState("192.168.4.1")
   // ipAddr - це повний базовий URL (наприклад, "http://192.168.4.1:80")
   const [ipAddr, setAddr] = useState("")
   const [resp, setResp] = useState<string>("")
@@ -67,18 +65,14 @@ async function sendRequest(url: string) {
 
   /**
    * Змінює швидкість і надсилає команди для обох моторів.
-   * @param isInc True для збільшення, False для зменшення.
+   * @param isOpen True для відкриття, False для закриття.
    */
-  const onChangeSpeed = (isInc: boolean) => {
-    const step = 40
-    const newSpeed = isInc ? speedValue + step : speedValue - step
-    // Обмежуємо швидкість між 0 і 255
-    const clampedSpeed = Math.max(0, Math.min(255, newSpeed))
-    setSpeed(clampedSpeed)
-    
-    // Формуємо команду у вигляді "u/швидкість#" та "v/швидкість#"
-    sendCommand(`u/${clampedSpeed}#`)
-    sendCommand(`v/${clampedSpeed}#`)
+  const captureBall = (isOpen: boolean) => {
+    if(isOpen){
+      sendCommand('t')
+    }else{
+      sendCommand('r')
+    }
   }
 
   /**
@@ -240,9 +234,8 @@ async function sendRequest(url: string) {
           </div>
           
           <div className="speed-menu">
-            <button className="speed-inc-btn" onClick={() => onChangeSpeed(true)}>+</button>
-            <input value={speedValue} type="text" className="menu-input" readOnly/>
-            <button className="speed-dec-btn" onClick={() => onChangeSpeed(false)}>-</button>
+            <button className="speed-inc-btn" onClick={() => captureBall(true)}>Grab</button>
+            <button className="speed-dec-btn" onClick={() => captureBall(false)}>Release</button>
           </div>
         </div>
       </div>
